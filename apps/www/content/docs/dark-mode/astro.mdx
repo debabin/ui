@@ -59,9 +59,10 @@ export function ModeToggle() {
   const changeTheme = (theme: "theme-light" | "dark" | "system") => {
     const isDark =
       theme === "dark" ||
-      (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    document.documentElement.classList.toggle("dark", isDark);
-  };
+      (theme === "system" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches)
+    document.documentElement.classList.toggle("dark", isDark)
+  }
 
   return (
     <DropdownMenu>
@@ -73,12 +74,18 @@ export function ModeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => changeTheme("theme-light")}>Light</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => changeTheme("dark")}>Dark</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => changeTheme("system")}>System</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => changeTheme("theme-light")}>
+          Light
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => changeTheme("dark")}>
+          Dark
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => changeTheme("system")}>
+          System
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
+  )
 }
 ```
 
